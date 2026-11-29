@@ -11,14 +11,19 @@
 
     <!-- وسوم بطاقة المشاركة لمنصة X وواتساب (Open Graph & Twitter Card) -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="الواجهة السعودية">
     <meta property="og:title" content="الواجهة السعودية — دليل الأعمال الرقمي">
     <meta property="og:description" content="عقار رقمي باسم مشروعك بـ 100 ريال تدفعها مرة واحدة، ويبقى شعارك ورابطك في الواجهة لمدة 3 سنوات كحد أدنى.">
-    <meta property="og:image" content="https://boanter17-oss.github.io/saudi-business-front/og-cover.png">
+    <meta property="og:image" content="https://boanter17-oss.github.io/saudi-business-front/og-cover.png?v=2">
+    <meta property="og:image:secure_url" content="https://boanter17-oss.github.io/saudi-business-front/og-cover.png?v=2">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://boanter17-oss.github.io/saudi-business-front/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="الواجهة السعودية — دليل الأعمال الرقمي">
     <meta name="twitter:description" content="لوحة المليون بكسل السعودية ودليل المشاريع المحلية — احجز مساحتك الدائمة ابتداءً من 100 ريال.">
-    <meta name="twitter:image" content="https://boanter17-oss.github.io/saudi-business-front/og-cover.png">
+    <meta name="twitter:image" content="https://boanter17-oss.github.io/saudi-business-front/og-cover.png?v=2">
 
     <!-- استدعاء خط عربي عصري (IBM Plex Sans Arabic) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,12 +187,12 @@
             color: var(--pure-white);
         }
 
-        /* ---------- 2. الهيدر المدمج ---------- */
+        /* ---------- 2. الهيدر المدمج (بدون أعلام) ---------- */
         .header-with-flags {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            padding: 8px 30px;
+            padding: 9px 24px;
             background: linear-gradient(135deg, #005A2B 0%, var(--saudi-green) 60%, #0A7C42 100%);
             color: var(--pure-white);
             border-bottom: 3px solid var(--accent-gold);
@@ -224,15 +229,6 @@
             color: #E2E8F0;
             font-size: 0.95rem;
             font-weight: 400;
-        }
-
-        .saudi-flag-img {
-            width: 44px;
-            height: auto;
-            border-radius: 3px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            display: block;
         }
 
         /* شريط السدو الأفقي (يظهر في شاشات الجوال للحفاظ على الهوية) */
@@ -1149,7 +1145,6 @@
             }
             .header-sep { display: none; }
             .mobile-sadu-strip { display: block; }
-            .saudi-flag-img { width: 34px; }
             .header-with-flags h1 { font-size: 1.32rem; }
             .header-with-flags p { font-size: 0.78rem; }
 
@@ -1294,7 +1289,7 @@
             <div class="banner-top-row">
                 <span class="current-price" id="currentPrice"><span class="hide-mobile">المرحلة الحالية: </span>100 ريال / للبلوك</span>
                 <div class="urgency-text" id="urgencyText">يتضاعف<span class="hide-mobile"> السعر إلى 200 ريال</span> عند 50%</div>
-                <button type="button" class="how-to-btn" id="openHowTo">❓ كيف أحجز؟</button>
+                <button type="button" class="how-to-btn" id="openHowTo">كيف أحجز؟</button>
             </div>
 
             <div class="live-counters" id="liveCounters">
@@ -1310,20 +1305,12 @@
         </div>
     </div>
 
-    <!-- 2. الهيدر المدمج -->
+    <!-- 2. الهيدر المدمج (بدون أعلام) -->
     <header class="header-with-flags">
-        <div class="flag-container">
-            <img src="https://flagcdn.com/w160/sa.png" alt="علم السعودية" class="saudi-flag-img">
-        </div>
-
         <div class="title-container">
             <h1>الواجهة السعودية</h1>
             <span class="header-sep" aria-hidden="true">|</span>
             <p>دليل الأعمال الرقمي الأبرز • مساحتك الإعلانية الدائمة</p>
-        </div>
-
-        <div class="flag-container">
-            <img src="https://flagcdn.com/w160/sa.png" alt="علم السعودية" class="saudi-flag-img">
         </div>
     </header>
 
