@@ -10,10 +10,11 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006C35'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23C5A059' stroke-width='3'/%3E%3Crect x='15' y='15' width='14' height='14' rx='3' fill='%23FFFFFF'/%3E%3Crect x='35' y='15' width='14' height='14' rx='3' fill='%23C5A059'/%3E%3Crect x='15' y='35' width='14' height='14' rx='3' fill='%23C5A059'/%3E%3Crect x='35' y='35' width='14' height='14' rx='3' fill='%23FFFFFF'/%3E%3C/svg%3E">
 
     <!-- وسوم بطاقة المشاركة لمنصة X وواتساب (Open Graph & Twitter Card) -->
+    <!-- تنبيه: حدّث عبارة "100 ريال" هنا عند رفع السعر في المراحل القادمة -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="الواجهة السعودية">
     <meta property="og:title" content="الواجهة السعودية — دليل الأعمال الرقمي">
-    <meta property="og:description" content="عقار رقمي باسم مشروعك بـ 100 ريال تدفعها مرة واحدة، ويبقى شعارك ورابطك في الواجهة لمدة 3 سنوات كحد أدنى.">
+    <meta property="og:description" content="عقار رقمي باسم مشروعك ابتداءً من 100 ريال تدفعها مرة واحدة، ويبقى شعارك ورابطك في الواجهة لمدة 3 سنوات كحد أدنى.">
     <meta property="og:image" content="https://saudiwajiha.com/og-cover.jpg?v=4">
     <meta property="og:image:secure_url" content="https://saudiwajiha.com/og-cover.jpg?v=4">
     <meta property="og:image:type" content="image/jpeg">
@@ -539,7 +540,7 @@
             background-size: 10px 10px;
         }
 
-        /* ---------- إطارات المناطق الذهبية الهادئة (مخفية حالياً — تظهر تلقائياً عند 25%) ---------- */
+        /* ---------- إطارات المناطق الذهبية الهادئة (مخفية حالياً — تظهر تلقائياً عند بلوغ النسبة المحددة) ---------- */
         .golden-zone-frame {
             position: absolute;
             display: none;
@@ -1187,16 +1188,16 @@
             line-height: 1.75;
         }
 
-        /* ---------- جدول الشرائح الخمس والمناطق الذهبية ---------- */
-        .tiers-box {
+        /* ---------- صندوق سياسة التسعير التصاعدي (بدون كشف الأسعار المستقبلية) ---------- */
+        .pricing-policy-box {
             margin: 0 0 14px 0;
-            border: 1px solid #E2E8F0;
+            border: 1.5px solid rgba(0, 108, 53, 0.28);
             border-radius: 10px;
             overflow: hidden;
             background-color: #FFFFFF;
         }
 
-        .tiers-box-header {
+        .pricing-policy-header {
             background-color: #F8FAFC;
             padding: 8px 12px;
             font-size: 0.84rem;
@@ -1206,66 +1207,59 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 4px;
-        }
-
-        .tiers-list {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .tier-row {
-            display: grid;
-            grid-template-columns: 1.3fr 0.9fr 0.9fr auto;
-            align-items: center;
             gap: 6px;
-            padding: 7px 12px;
-            font-size: 0.81rem;
-            border-bottom: 1px solid #F1F5F9;
         }
 
-        .tier-row:last-child {
+        .policy-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            font-size: 0.83rem;
+            border-bottom: 1px solid #F1F5F9;
+            flex-wrap: wrap;
+        }
+
+        .policy-row:last-child {
             border-bottom: none;
         }
 
-        .tier-row.is-active {
+        .policy-row.is-current {
             background-color: #F0FDF4;
-            font-weight: 700;
             border-right: 3px solid var(--saudi-green);
         }
 
-        .tier-row.is-done {
-            color: #94A3B8;
-            text-decoration: line-through;
-        }
-
-        .tier-price {
+        .policy-price {
             color: var(--saudi-green);
             font-weight: 700;
         }
 
-        .tier-status-badge {
-            font-size: 0.7rem;
-            padding: 2px 7px;
+        .policy-badge {
+            font-size: 0.72rem;
+            padding: 2px 8px;
             border-radius: 10px;
             font-weight: 700;
             white-space: nowrap;
         }
 
-        .tier-status-badge.active {
+        .policy-badge.current {
             background-color: var(--saudi-green);
             color: #FFFFFF;
         }
 
-        .tier-status-badge.done {
-            background-color: #E2E8F0;
-            color: #475569;
+        .policy-badge.upcoming {
+            background-color: var(--gold-soft);
+            color: #7C5B1B;
+            border: 1px solid rgba(197, 160, 89, 0.45);
         }
 
-        .tier-status-badge.upcoming {
-            background-color: #F1F5F9;
-            color: #64748B;
+        .policy-footnote {
+            background-color: #F8FAFC;
+            padding: 7px 12px;
+            font-size: 0.78rem;
+            color: var(--muted-text);
+            border-top: 1px solid #E2E8F0;
         }
 
         .golden-zones-note {
@@ -1561,10 +1555,9 @@
                 grid-template-columns: 1fr;
             }
 
-            .tier-row {
-                font-size: 0.74rem;
-                padding: 6px 8px;
-                gap: 4px;
+            .policy-row {
+                font-size: 0.78rem;
+                padding: 8px 10px;
             }
 
             .spot-booking-bar {
@@ -1606,8 +1599,8 @@
     <div class="pricing-banner">
         <div class="banner-content">
             <div class="banner-top-row">
-                <span class="current-price" id="currentPrice"><span class="hide-mobile">الشريحة 1 (التأسيس): </span>100 ريال / بلوك</span>
-                <div class="urgency-text" id="urgencyText">يرتفع لـ 200 ريال عند 15%</div>
+                <span class="current-price" id="currentPrice"><span class="hide-mobile">الدفعة التأسيسية: </span>100 ريال / بلوك</span>
+                <div class="urgency-text" id="urgencyText">يرتفع السعر مع المرحلة القادمة</div>
                 <button type="button" class="how-to-btn" id="openHowTo">كيف أحجز؟</button>
             </div>
 
@@ -1657,7 +1650,7 @@
         <div class="search-status" id="searchStatus"></div>
     </div>
 
-    <!-- وضع اللوحة التفاعلية (نظيف تماماً بدون بطاقات أو زحمة) -->
+    <!-- وضع اللوحة التفاعلية -->
     <div class="main-layout" id="boardLayout">
         <aside class="side-pattern sadu-right"></aside>
 
@@ -1673,7 +1666,7 @@
             <div class="grid-scroll-wrapper" id="gridScrollWrapper">
                 <div class="grid-sizer" id="gridSizer">
                     <main class="pixel-grid-container" id="pixelGrid">
-                        <!-- إطارات ذهبية شفافة وهادئة — مخفية حالياً وتظهر تلقائياً عند تجاوز 25% -->
+                        <!-- إطارات ذهبية شفافة وهادئة — تظهر تلقائياً عند بلوغ النسبة المحددة في PRICING_CONFIG -->
                         <div class="golden-zone-frame" style="right: 400px; top: 400px; width: 200px; height: 200px;" aria-hidden="true"></div>
                         <div class="golden-zone-frame" style="right: 0; top: 0; width: 100px; height: 100px;" aria-hidden="true"></div>
                         <div class="golden-zone-frame" style="right: 900px; top: 0; width: 100px; height: 100px;" aria-hidden="true"></div>
@@ -1762,7 +1755,7 @@
             <button class="close-modal" id="closeHowTo" aria-label="إغلاق">×</button>
             <h2>كيف أحجز مساحتي؟ وأحجام البلوكات</h2>
             <p style="font-size: 0.88rem; color: var(--muted-text); margin: 0 0 10px 0;">
-                اللوحة مقسّمة إلى مربعات صغيرة (كل <strong>1 بلوك = 10×10 بكسل</strong>). الأسعار أدناه نهائية وتعكس الشريحة الحالية تلقائياً:
+                اللوحة مقسّمة إلى مربعات صغيرة (كل <strong>1 بلوك = 10×10 بكسل</strong>). الأسعار أدناه نهائية للمرحلة الحالية:
             </p>
 
             <div class="sizes-grid">
@@ -1776,7 +1769,7 @@
                 </div>
 
                 <div class="size-card popular">
-                    <span class="size-badge">الأكثر وضوحاً</span>
+                    <span class="size-badge">خيار متوازن</span>
                     <div class="size-preview-stage">
                         <div class="sample-block" style="width: 20px; height: 20px;"></div>
                     </div>
@@ -1787,36 +1780,47 @@
 
                 <div class="size-card">
                     <div class="size-preview-stage">
-                        <div class="sample-block" style="width: 30px; height: 20px;"></div>
+                        <div class="sample-block" style="width: 50px; height: 20px;"></div>
                     </div>
-                    <div class="size-title">6 بلوكات</div>
-                    <div class="size-dims">30 × 20 بكسل</div>
-                    <div class="size-price" id="price6Blocks">600 ريال</div>
+                    <div class="size-title">10 بلوكات</div>
+                    <div class="size-dims">50 × 20 بكسل</div>
+                    <div class="size-price" id="price10Blocks">1,000 ريال</div>
                 </div>
             </div>
 
-            <!-- جدول الشرائح الخمس التصاعدية للمساحات العادية -->
-            <div class="tiers-box">
-                <div class="tiers-box-header">
-                    <span>سلم الأسعار التصاعدي (9,200 بلوك عادي)</span>
-                    <span id="regularProgressSummary" style="color: var(--saudi-green); font-size: 0.78rem;">0 / 9,200 بلوك</span>
+            <!-- سياسة التسعير التصاعدي بدون كشف الأسعار المستقبلية -->
+            <div class="pricing-policy-box">
+                <div class="pricing-policy-header">
+                    <span>سياسة التسعير التصاعدي</span>
+                    <span style="color: var(--saudi-green); font-size: 0.78rem;">الحجز المبكر هو الأربح</span>
                 </div>
-                <div class="tiers-list" id="tiersList"></div>
+                <div class="policy-row is-current">
+                    <span><strong id="modalStageName">الدفعة التأسيسية</strong> — <span class="policy-price" id="modalStagePrice">100 ريال / بلوك</span></span>
+                    <span class="policy-badge current">متاحة الآن</span>
+                </div>
+                <div class="policy-row">
+                    <span id="modalNextStageNote">يرتفع السعر تدريجياً مع كل مرحلة امتلاء</span>
+                    <span class="policy-badge upcoming">المراحل القادمة</span>
+                </div>
+                <div class="policy-footnote">
+                    دفعة واحدة لـ 3 سنوات كحد أدنى • شاملة اللوحة التفاعلية والدليل.
+                </div>
             </div>
 
-            <!-- توضيح المواقع الذهبية بدون رموز مزدحمة -->
+            <!-- توضيح المواقع الذهبية -->
             <div class="golden-zones-note">
                 <span class="gold-dot" style="margin-left: 5px;" aria-hidden="true"></span>
-                <strong>المواقع الذهبية المميزة (800 بلوك — أسعار ثابتة + صدارة في الدليل):</strong><br>
-                • <strong>قلب اللوحة (400 بلوك بالمنتصف):</strong> 750 ريال / للبلوك — أولوية أولى في البحث وشريط الشركاء.<br>
-                • <strong>الزوايا الأربع (400 بلوك — 100 لكل زاوية):</strong> 500 ريال / للبلوك — تمييز ذهبي وشريط الشركاء.
+                <strong>المواقع الذهبية المميزة (صدارة دائمة في الدليل):</strong><br>
+- <strong>قلب اللوحة (المركز):</strong> <span id="modalCenterPrice">750</span> ريال / للبلوك — أولوية أولى في البحث وشريط الشركاء.<br>
+- <strong>الزوايا الأربع:</strong> <span id="modalCornerPrice">500</span> ريال / للبلوك — تمييز ذهبي وشريط الشركاء.<br>
+- <strong>للمساحات الكبرى والشركات:</strong> info@saudiwajiha.com
             </div>
 
             <div class="booking-steps">
-                <strong>خطوات الحجز في دقيقة:</strong><br>
-                1. اضغط على أي مربع فارغ في اللوحة لتحديد موقعك، أو اطلب موقعاً عشوائياً متاحاً.<br>
-                2. أرسل لنا عبر واتساب: <strong>شعار مشروعك + الرابط + القطاع والمدينة</strong>.<br>
-                3. نرفع شعارك على اللوحة ويدخل مشروعك تلقائياً في وضع الدليل والبحث.
+                <strong>خطوات الحجز في دقيقتين:</strong><br>
+1. اضغط على أي مربع فارغ في اللوحة لتحديد موقعك، أو نرشّح لك موقعاً مناسباً.<br>
+2. أرسل لنا عبر واتساب أو الخاص: <strong>شعار مشروعك + الرابط + القطاع والمدينة + البريد الإلكتروني</strong>.<br>
+3. نرفع شعارك على اللوحة ويدخل مشروعك تلقائياً في وضع الدليل والبحث مع تأكيد عبر البريد الرسمي.
             </div>
 
             <a href="https://wa.me/966599156610?text=أهلاً،%20أرغب%20بحجز%20مساحة%20إعلانية%20في%20الواجهة%20السعودية" target="_blank" rel="noopener noreferrer" class="preview-visit-btn">
@@ -1842,12 +1846,26 @@
         </div>
     </div>
 
-    <!-- استدعاء ملف دفتر السجلات -->
-    <script src="ads.js"></script>
+    <!-- استدعاء ملف دفتر السجلات (غيّر رقم v عند إضافة مشاريع جديدة لتفادي كاش المتصفح) -->
+    <script src="ads.js?v=1"></script>
 
     <!-- السكربتات المجمعة -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // =====================================================================
+            // لوحة التحكم اليدوية بالتسعير والمراحل (عدّل هنا فقط عند تغيير السعر)
+            // =====================================================================
+            const PRICING_CONFIG = {
+                stageName: 'الدفعة التأسيسية',                   // مثال لاحقاً: 'المرحلة الثانية'
+                blockPrice: 100,                                  // السعر الحالي للبلوك العادي (ريال)
+                urgencyBanner: 'يرتفع السعر مع المرحلة القادمة',  // العبارة الظاهرة في الشريط العلوي
+                nextStageNote: 'يرتفع السعر تدريجياً مع كل مرحلة امتلاء', // الوصف داخل نافذة كيف أحجز
+                centerPrice: 750,                                 // سعر قلب الواجهة الذهبي (ريال / بلوك)
+                cornerPrice: 500,                                 // سعر الزوايا الأربع (ريال / بلوك)
+                showProgressBarAtPct: 10,                         // إظهار شريط النسبة المئوية بعد بلوغ هذه النسبة (%)
+                goldenRevealPct: 25                               // إظهار الإطارات الذهبية على الشبكة بعد بلوغ هذه النسبة (%)
+            };
+
             const grid = document.getElementById('pixelGrid');
             const gridSizer = document.getElementById('gridSizer');
             const scrollWrapper = document.getElementById('gridScrollWrapper');
@@ -1895,21 +1913,6 @@
             const openHowToFooter = document.getElementById('openHowToFooter');
             const closeHowToBtn = document.getElementById('closeHowTo');
 
-            // إعدادات المناطق الذهبية وسلّم الشرائح الخمس
-            // يمكنك تغيير 25 إلى 50 لإظهار الإطارات الذهبية الهادئة بعد 50% بدلاً من 25%
-            const GOLDEN_REVEAL_PCT = 25;
-            const CENTER_PRICE = 750;
-            const CORNER_PRICE = 500;
-            const REGULAR_TOTAL_BLOCKS = 9200;
-
-            const PRICING_TIERS = [
-                { id: 1, name: 'التأسيس',  range: '0% – 15%',   blocks: 1380, maxBlocks: 1380, maxPct: 15,  price: 100 },
-                { id: 2, name: 'النمو',    range: '15% – 35%',  blocks: 1840, maxBlocks: 3220, maxPct: 35,  price: 200 },
-                { id: 3, name: 'الزخم',    range: '35% – 65%',  blocks: 2760, maxBlocks: 5980, maxPct: 65,  price: 300 },
-                { id: 4, name: 'المتقدمة', range: '65% – 85%',  blocks: 1840, maxBlocks: 7820, maxPct: 85,  price: 400 },
-                { id: 5, name: 'الختام',   range: '85% – 100%', blocks: 1380, maxBlocks: 9200, maxPct: 100, price: 500 }
-            ];
-
             const CENTER_ZONE = { x: 400, y: 400, w: 200, h: 200 };
             const CORNER_ZONES = [
                 { x: 0,   y: 0,   w: 100, h: 100 },
@@ -1917,7 +1920,6 @@
                 { x: 0,   y: 900, w: 100, h: 100 },
                 { x: 900, y: 900, w: 100, h: 100 }
             ];
-            const GOLDEN_ZONES = [CENTER_ZONE, ...CORNER_ZONES];
 
             const MAIN_CATEGORIES = [
                 'عقارات ومقاولات',
@@ -1935,9 +1937,15 @@
             let activeFilter = 'all';
             let searchQuery = '';
             let currentView = 'grid';
-            let currentRegularPrice = 100;
             let hasVipAds = false;
             const processedAds = [];
+
+            function formatExternalUrl(url) {
+                if (!url) return '#';
+                const trimmed = url.trim();
+                if (/^(https?:\/\/|mailto:|tel:|#)/i.test(trimmed)) return trimmed;
+                return 'https://' + trimmed;
+            }
 
             function normalizeArabic(text) {
                 return (text || '')
@@ -1957,14 +1965,6 @@
                 const ox = Math.max(0, Math.min(ax2, zone.x + zone.w) - Math.max(ax1, zone.x));
                 const oy = Math.max(0, Math.min(ay2, zone.y + zone.h) - Math.max(ay1, zone.y));
                 return ox * oy;
-            }
-
-            function getGoldenOverlapPixels(ad) {
-                let overlap = 0;
-                GOLDEN_ZONES.forEach(z => {
-                    overlap += getOverlapPixels(ad, z);
-                });
-                return Math.min(overlap, (Number(ad.w) || 0) * (Number(ad.h) || 0));
             }
 
             // تحديد مستوى تمييز المشروع في الدليل (مع دعم vip: false للاستثناء اليدوي)
@@ -2000,7 +2000,7 @@
                         label: 'قلب الواجهة الذهبي',
                         shortName: 'قلب الواجهة الذهبي',
                         perkText: 'يشمل الصدارة الأولى في الدليل',
-                        price: CENTER_PRICE,
+                        price: PRICING_CONFIG.centerPrice,
                         isGolden: true
                     };
                 }
@@ -2010,7 +2010,7 @@
                         label: 'زاوية ذهبية مميزة (أعلى اليمين)',
                         shortName: 'الزاوية الذهبية أعلى اليمين',
                         perkText: 'يشمل التمييز في شريط الشركاء بالدليل',
-                        price: CORNER_PRICE,
+                        price: PRICING_CONFIG.cornerPrice,
                         isGolden: true
                     };
                 }
@@ -2020,7 +2020,7 @@
                         label: 'زاوية ذهبية مميزة (أعلى اليسار)',
                         shortName: 'الزاوية الذهبية أعلى اليسار',
                         perkText: 'يشمل التمييز في شريط الشركاء بالدليل',
-                        price: CORNER_PRICE,
+                        price: PRICING_CONFIG.cornerPrice,
                         isGolden: true
                     };
                 }
@@ -2030,7 +2030,7 @@
                         label: 'زاوية ذهبية مميزة (أسفل اليمين)',
                         shortName: 'الزاوية الذهبية أسفل اليمين',
                         perkText: 'يشمل التمييز في شريط الشركاء بالدليل',
-                        price: CORNER_PRICE,
+                        price: PRICING_CONFIG.cornerPrice,
                         isGolden: true
                     };
                 }
@@ -2040,7 +2040,7 @@
                         label: 'زاوية ذهبية مميزة (أسفل اليسار)',
                         shortName: 'الزاوية الذهبية أسفل اليسار',
                         perkText: 'يشمل التمييز في شريط الشركاء بالدليل',
-                        price: CORNER_PRICE,
+                        price: PRICING_CONFIG.cornerPrice,
                         isGolden: true
                     };
                 }
@@ -2049,7 +2049,7 @@
                     label: 'موقع متاح للحجز',
                     shortName: 'مساحة عادية',
                     perkText: '',
-                    price: currentRegularPrice,
+                    price: PRICING_CONFIG.blockPrice,
                     isGolden: false
                 };
             }
@@ -2091,7 +2091,7 @@
             function openAdPreview(ad, tagsList, resolvedImgSrc, vipTier) {
                 hideSpotSelection();
                 previewTitle.textContent = ad.name || 'مشروع مشارك';
-                previewVisitLink.href = ad.link || '#';
+                previewVisitLink.href = formatExternalUrl(ad.link);
 
                 const isVip = (vipTier === 'center' || vipTier === 'corner');
                 previewCardBox.classList.toggle('is-vip', isVip);
@@ -2194,15 +2194,22 @@
             btnViewGrid.addEventListener('click', () => switchView('grid'));
             btnViewDirectory.addEventListener('click', () => switchView('directory'));
 
+            // تكبير تلقائي عند تحديد موقع مشروع من الدليل (ممتاز لشاشات الجوال)
             function locateAdOnBoard(index) {
                 switchView('grid');
+                const needsZoom = currentScale < 1.25;
+                if (needsZoom) {
+                    applyScale(1.25);
+                }
                 const targetEl = grid.querySelector(`.ad-block[data-index="${index}"]`);
                 if (targetEl) {
                     targetEl.classList.remove('dimmed', 'ad-highlight');
-                    void targetEl.offsetWidth;
-                    targetEl.classList.add('ad-highlight');
-                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
-                    setTimeout(() => targetEl.classList.remove('ad-highlight'), 2600);
+                    setTimeout(() => {
+                        void targetEl.offsetWidth;
+                        targetEl.classList.add('ad-highlight');
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+                        setTimeout(() => targetEl.classList.remove('ad-highlight'), 2600);
+                    }, needsZoom ? 280 : 30);
                 }
             }
 
@@ -2263,7 +2270,7 @@
 
                 const visitLink = document.createElement('a');
                 visitLink.className = 'dir-visit-btn';
-                visitLink.href = ad.link || '#';
+                visitLink.href = formatExternalUrl(ad.link);
                 visitLink.target = '_blank';
                 visitLink.rel = 'noopener noreferrer';
                 visitLink.textContent = 'زيارة الموقع ↗';
@@ -2322,7 +2329,7 @@
 
                         // أ) رسم الإعلان على اللوحة
                         const a = document.createElement('a');
-                        a.href = ad.link;
+                        a.href = formatExternalUrl(ad.link);
                         a.target = '_blank';
                         a.rel = 'noopener noreferrer';
                         a.className = 'ad-block';
@@ -2370,7 +2377,6 @@
                 const normalizedQuery = normalizeArabic(searchQuery);
                 let matchedCount = 0;
 
-                // إظهار شريط الشركاء الذهبيين فقط عند وجودهم وبدون بحث أو تصفية مخصصة
                 if (vipDirectorySection) {
                     const showVipStrip = (hasVipAds && activeFilter === 'all' && !normalizedQuery);
                     vipDirectorySection.style.display = showVipStrip ? 'block' : 'none';
@@ -2468,10 +2474,9 @@
             }
             buildFilterBar();
 
-            // 3. تحديث سلم الشرائح الخمس (9,200 بلوك عادي) وإظهار الإطارات الذهبية تلقائياً بعد 25%
+            // 3. تحديث الإحصاءات والأسعار من PRICING_CONFIG اليدوي
             function updateProgress() {
                 let totalSoldPixels = 0;
-                let goldenSoldPixels = 0;
                 let projectsCount = 0;
 
                 if (typeof adsData !== 'undefined' && Array.isArray(adsData)) {
@@ -2480,32 +2485,18 @@
                         const w = Number(ad.w) || 0;
                         const h = Number(ad.h) || 0;
                         totalSoldPixels += (w * h);
-                        goldenSoldPixels += getGoldenOverlapPixels(ad);
                     });
                 }
 
-                const regularSoldPixels = Math.max(0, totalSoldPixels - goldenSoldPixels);
                 const totalSoldBlocks = +(totalSoldPixels / 100).toFixed(1);
-                const regularSoldBlocks = +(regularSoldPixels / 100).toFixed(1);
-
                 const totalPercent = Math.min(100, (totalSoldPixels / 1000000) * 100);
                 const displayTotalPercent = Number(totalPercent.toFixed(2));
 
-                // إظهار الإطارات الذهبية الهادئة على الشبكة فقط بعد بلوغ النسبة المحددة (25%)
-                const showGoldenFrames = (totalPercent >= GOLDEN_REVEAL_PCT);
+                // إظهار الإطارات الذهبية الهادئة بعد بلوغ النسبة المحددة
+                const showGoldenFrames = (totalPercent >= PRICING_CONFIG.goldenRevealPct);
                 goldenFrames.forEach(frame => {
                     frame.style.display = showGoldenFrames ? 'block' : 'none';
                 });
-
-                // تحديد الشريحة النشطة بناءً على الـ 9,200 بلوك العادية
-                let tierIdx = PRICING_TIERS.findIndex(t => regularSoldBlocks < t.maxBlocks);
-                const isRegularSoldOut = (tierIdx === -1);
-                if (isRegularSoldOut) tierIdx = PRICING_TIERS.length - 1;
-
-                const currentTier = PRICING_TIERS[tierIdx];
-                const nextTier = PRICING_TIERS[tierIdx + 1] || null;
-                const remainingInTier = Math.max(0, Math.ceil(currentTier.maxBlocks - regularSoldBlocks));
-                currentRegularPrice = currentTier.price;
 
                 // تحديث العدادات العلوية
                 const liveCounters = document.getElementById('liveCounters');
@@ -2523,7 +2514,7 @@
                 if (blocksEl) blocksEl.textContent = totalSoldBlocks.toLocaleString('en-US');
                 if (pixelsEl) pixelsEl.textContent = totalSoldPixels.toLocaleString('en-US');
 
-                if (totalPercent >= 10) {
+                if (totalPercent >= PRICING_CONFIG.showProgressBarAtPct) {
                     if (liveCounters) liveCounters.style.display = 'none';
                     if (progressTrack) progressTrack.style.display = 'block';
                     if (progressFill) progressFill.style.width = totalPercent + '%';
@@ -2533,65 +2524,41 @@
                     if (progressTrack) progressTrack.style.display = 'none';
                 }
 
+                const unitPrice = PRICING_CONFIG.blockPrice;
+
                 if (currentPrice) {
-                    currentPrice.innerHTML = `<span class="hide-mobile">الشريحة ${currentTier.id} (${currentTier.name}): </span>${currentTier.price} ريال / بلوك`;
+                    currentPrice.innerHTML = `<span class="hide-mobile">${PRICING_CONFIG.stageName}: </span>${unitPrice.toLocaleString('en-US')} ريال / بلوك`;
                 }
 
                 if (urgencyText) {
-                    if (isRegularSoldOut) {
-                        urgencyText.textContent = 'اكتملت المساحات العادية 100%';
-                    } else if (nextTier) {
-                        urgencyText.innerHTML = `<span class="hide-mobile">متبقي ${remainingInTier.toLocaleString('en-US')} بلوك • </span>يرتفع لـ ${nextTier.price} ريال عند ${currentTier.maxPct}%`;
-                    } else {
-                        urgencyText.innerHTML = `المرحلة الأخيرة<span class="hide-mobile"> • متبقي ${remainingInTier.toLocaleString('en-US')} بلوك</span>`;
-                    }
+                    urgencyText.textContent = totalPercent >= 100
+                        ? 'اكتملت المساحات 100%'
+                        : PRICING_CONFIG.urgencyBanner;
                 }
 
-                // تحديث أسعار البطاقات الثلاث داخل نافذة "كيف أحجز؟"
+                // تحديث الأسعار والنصوص داخل نافذة "كيف أحجز؟"
                 const p1 = document.getElementById('price1Block');
                 const p4 = document.getElementById('price4Blocks');
-                const p6 = document.getElementById('price6Blocks');
-                if (p1) p1.textContent = `${(currentTier.price * 1).toLocaleString('en-US')} ريال`;
-                if (p4) p4.textContent = `${(currentTier.price * 4).toLocaleString('en-US')} ريال`;
-                if (p6) p6.textContent = `${(currentTier.price * 6).toLocaleString('en-US')} ريال`;
+                const p10 = document.getElementById('price10Blocks');
+                if (p1) p1.textContent = `${(unitPrice * 1).toLocaleString('en-US')} ريال`;
+                if (p4) p4.textContent = `${(unitPrice * 4).toLocaleString('en-US')} ريال`;
+                if (p10) p10.textContent = `${(unitPrice * 10).toLocaleString('en-US')} ريال`;
 
-                // تحديث جدول الشرائح الخمس داخل نافذة "كيف أحجز؟"
-                const summaryEl = document.getElementById('regularProgressSummary');
-                if (summaryEl) {
-                    summaryEl.textContent = `المباع: ${regularSoldBlocks.toLocaleString('en-US')} / ${REGULAR_TOTAL_BLOCKS.toLocaleString('en-US')} بلوك`;
-                }
+                const modalStageName = document.getElementById('modalStageName');
+                const modalStagePrice = document.getElementById('modalStagePrice');
+                const modalNextStageNote = document.getElementById('modalNextStageNote');
+                const modalCenterPrice = document.getElementById('modalCenterPrice');
+                const modalCornerPrice = document.getElementById('modalCornerPrice');
 
-                const tiersListEl = document.getElementById('tiersList');
-                if (tiersListEl) {
-                    tiersListEl.innerHTML = PRICING_TIERS.map((tier, idx) => {
-                        let rowClass = '';
-                        let badgeClass = 'upcoming';
-                        let badgeText = 'قادمة';
-
-                        if (isRegularSoldOut || idx < tierIdx) {
-                            rowClass = 'is-done';
-                            badgeClass = 'done';
-                            badgeText = 'مكتملة ✓';
-                        } else if (idx === tierIdx) {
-                            rowClass = 'is-active';
-                            badgeClass = 'active';
-                            badgeText = 'الحالية';
-                        }
-
-                        return `
-                            <div class="tier-row ${rowClass}">
-                                <span>${tier.id}. ${tier.name} (${tier.range})</span>
-                                <span>${tier.blocks.toLocaleString('en-US')} بلوك</span>
-                                <span class="tier-price">${tier.price} ريال</span>
-                                <span class="tier-status-badge ${badgeClass}">${badgeText}</span>
-                            </div>
-                        `;
-                    }).join('');
-                }
+                if (modalStageName) modalStageName.textContent = PRICING_CONFIG.stageName;
+                if (modalStagePrice) modalStagePrice.textContent = `${unitPrice.toLocaleString('en-US')} ريال / بلوك`;
+                if (modalNextStageNote) modalNextStageNote.textContent = PRICING_CONFIG.nextStageNote;
+                if (modalCenterPrice) modalCenterPrice.textContent = PRICING_CONFIG.centerPrice.toLocaleString('en-US');
+                if (modalCornerPrice) modalCornerPrice.textContent = PRICING_CONFIG.cornerPrice.toLocaleString('en-US');
             }
             updateProgress();
 
-            // 4. الحجز المباشر عند النقر على أي مربع فارغ (يظهر اللون الذهبي الأنيق فقط عند النقر على موقع ذهبي)
+            // 4. الحجز المباشر عند النقر على أي مربع فارغ
             grid.addEventListener('click', (e) => {
                 if (e.target.closest('.ad-block')) return;
 
@@ -2625,7 +2592,7 @@
                 spotBookingBar.classList.toggle('is-golden', zone.isGolden);
                 spotGoldDot.style.display = zone.isGolden ? 'inline-block' : 'none';
                 spotZoneLabel.textContent = zone.label;
-                spotPricePill.textContent = `${zone.price} ريال/بلوك`;
+                spotPricePill.textContent = `${zone.price.toLocaleString('en-US')} ريال/بلوك`;
 
                 if (zone.isGolden) {
                     spotCoordsText.textContent = `${zone.perkText} • يمين: ${gridX} | أعلى: ${gridY}`;
@@ -2688,7 +2655,7 @@
                 }
             });
 
-            // 7. رادار الإحداثيات الهادئ للابتوب (بدون تشتيت بصري حتى النقر)
+            // 7. رادار الإحداثيات الهادئ للابتوب (مع حماية من القص عند حافة الشاشة)
             const tooltip = document.createElement('div');
             tooltip.className = 'coord-tooltip';
             document.body.appendChild(tooltip);
@@ -2706,7 +2673,11 @@
 
                 tooltip.textContent = `يمين: ${gridX} | أعلى: ${gridY}`;
                 tooltip.style.display = 'block';
-                tooltip.style.left = (e.pageX + 15) + 'px';
+                const tipWidth = tooltip.offsetWidth || 130;
+                const leftPos = (e.clientX + tipWidth + 25 > window.innerWidth)
+                    ? (e.pageX - tipWidth - 15)
+                    : (e.pageX + 15);
+                tooltip.style.left = Math.max(8, leftPos) + 'px';
                 tooltip.style.top = (e.pageY + 15) + 'px';
             });
 
