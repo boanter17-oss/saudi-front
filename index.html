@@ -2136,9 +2136,16 @@
                 });
 
                 const blocks = +(((Number(ad.w) || 0) * (Number(ad.h) || 0)) / 100).toFixed(1);
-                previewMeta.textContent = `المساحة: ${blocks} بلوك • الإحداثيات: يمين ${ad.x}، أعلى ${ad.y}`;
+                let blocksLabel = `${blocks} بلوك`;
+                if (blocks === 1) {
+                    blocksLabel = 'بلوك واحد';
+                } else if (blocks === 2) {
+                    blocksLabel = 'بلوكان';
+                } else if (Number.isInteger(blocks) && blocks >= 3 && blocks <= 10) {
+                    blocksLabel = `${blocks} بلوكات`;
+                }
+                previewMeta.textContent = `المساحة: ${blocksLabel} • الإحداثيات: يمين ${ad.x}، أعلى ${ad.y}`;
                 adPreviewModal.style.display = 'flex';
-            }
 
             function closeAdPreview() {
                 adPreviewModal.style.display = 'none';
