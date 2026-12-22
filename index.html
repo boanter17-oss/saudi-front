@@ -1754,8 +1754,8 @@
         <div class="modal-content">
             <button class="close-modal" id="closeHowTo" aria-label="إغلاق">×</button>
             <h2>كيف أحجز مساحتي؟ وأحجام البلوكات</h2>
-            <p style="font-size: 0.88rem; color: var(--muted-text); margin: 0 0 10px 0;">
-                اللوحة مقسّمة إلى مربعات صغيرة (كل <strong>1 بلوك = 10×10 بكسل</strong>). الأسعار أدناه نهائية للمرحلة الحالية:
+    <p style="font-size: 0.88rem; color: var(--muted-text); margin: 0 0 10px 0;">
+                اللوحة مقسّمة إلى وحدات مربّعة متجاورة (تُقاس بـ <strong>البلوك</strong>). الأسعار أدناه نهائية للمرحلة الحالية:
             </p>
 
             <div class="sizes-grid">
@@ -1764,7 +1764,7 @@
                         <div class="sample-block" style="width: 10px; height: 10px;"></div>
                     </div>
                     <div class="size-title">1 بلوك</div>
-                    <div class="size-dims">10 × 10 بكسل</div>
+                    <div class="size-dims">مربع صغير (1×1)</div>
                     <div class="size-price" id="price1Block">100 ريال</div>
                 </div>
 
@@ -1774,7 +1774,7 @@
                         <div class="sample-block" style="width: 20px; height: 20px;"></div>
                     </div>
                     <div class="size-title">4 بلوكات</div>
-                    <div class="size-dims">20 × 20 بكسل</div>
+                    <div class="size-dims">مربع متوازن (2×2)</div>
                     <div class="size-price" id="price4Blocks">400 ريال</div>
                 </div>
 
@@ -1783,10 +1783,14 @@
                         <div class="sample-block" style="width: 50px; height: 20px;"></div>
                     </div>
                     <div class="size-title">10 بلوكات</div>
-                    <div class="size-dims">50 × 20 بكسل</div>
+                    <div class="size-dims">شريط أفقي (5×2)</div>
                     <div class="size-price" id="price10Blocks">1,000 ريال</div>
                 </div>
             </div>
+
+            <p style="font-size: 0.74rem; color: #94A3B8; margin: -10px 0 12px 0; text-align: center;">
+                المقاس التقني للمصممين: كل 1 بلوك = 10×10 بكسل.
+            </p>
 
             <!-- سياسة التسعير التصاعدي بدون كشف الأسعار المستقبلية -->
             <div class="pricing-policy-box">
